@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../MyManyDbs.Communication/MyManyDbs.Communication.csproj" />
+    <ProjectReference Include="../MyManyDbs.Exceptions/MyManyDbs.Exceptions.csproj" />
+    <ProjectReference Include="../MyManyDbs.Infra/MyManyDbs.Infra.csproj" />
+  </ItemGroup>
+
+</Project>
