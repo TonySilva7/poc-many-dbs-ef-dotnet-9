@@ -21,66 +21,66 @@ namespace MyManyDbs.Infra.Data.UnitOfWork;
 /// </summary>
 public interface IUnitOfWork : IDisposable, IAsyncDisposable
 {
-  /// <summary>
-  /// Repositório para operações com Livros
-  /// </summary>
-  IRepository<Domain.Entities.Book> Books { get; }
+    /// <summary>
+    /// Repositório para operações com Livros
+    /// </summary>
+    IRepository<Domain.Entities.Book> Books { get; }
 
-  /// <summary>
-  /// Repositório para operações com Autores
-  /// </summary>
-  IRepository<Domain.Entities.Author> Authors { get; }
+    /// <summary>
+    /// Repositório para operações com Autores
+    /// </summary>
+    IRepository<Domain.Entities.Author> Authors { get; }
 
-  /// <summary>
-  /// Repositório para operações com o relacionamento BookAuthor
-  /// </summary>
-  IRepository<Domain.Entities.BookAuthor> BookAuthors { get; }
+    /// <summary>
+    /// Repositório para operações com o relacionamento BookAuthor
+    /// </summary>
+    IRepository<Domain.Entities.BookAuthor> BookAuthors { get; }
 
-  /// <summary>
-  /// Repositório para operações com Produtos (Livraria)
-  /// </summary>
-  IRepository<Domain.Entities.Product> Products { get; }
+    /// <summary>
+    /// Repositório para operações com Produtos (Livraria)
+    /// </summary>
+    IRepository<Domain.Entities.Product> Products { get; }
 
-  /// <summary>
-  /// Repositório para operações com Lojas
-  /// </summary>
-  IRepository<Domain.Entities.Store> Stores { get; }
+    /// <summary>
+    /// Repositório para operações com Lojas
+    /// </summary>
+    IRepository<Domain.Entities.Store> Stores { get; }
 
-  /// <summary>
-  /// Repositório para operações com o relacionamento ProductStore
-  /// </summary>
-  IRepository<Domain.Entities.ProductStore> ProductStores { get; }
+    /// <summary>
+    /// Repositório para operações com o relacionamento ProductStore
+    /// </summary>
+    IRepository<Domain.Entities.ProductStore> ProductStores { get; }
 
-  /// <summary>
-  /// Repositório para operações com Logs de Auditoria
-  /// </summary>
-  IRepository<Domain.Entities.AuditLog> AuditLogs { get; }
+    /// <summary>
+    /// Repositório para operações com Logs de Auditoria
+    /// </summary>
+    IRepository<Domain.Entities.AuditLog> AuditLogs { get; }
 
-  /// <summary>
-  /// Persiste todas as mudanças pendentes no banco de dados de forma síncrona.
-  /// Se houver erro, uma exceção é lançada e nenhuma mudança é salva.
-  /// </summary>
-  int SaveChanges();
+    /// <summary>
+    /// Persiste todas as mudanças pendentes no banco de dados de forma síncrona.
+    /// Se houver erro, uma exceção é lançada e nenhuma mudança é salva.
+    /// </summary>
+    int SaveChanges();
 
-  /// <summary>
-  /// Persiste todas as mudanças pendentes no banco de dados de forma assíncrona.
-  /// Se houver erro, uma exceção é lançada e nenhuma mudança é salva.
-  /// </summary>
-  Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
+    /// <summary>
+    /// Persiste todas as mudanças pendentes no banco de dados de forma assíncrona.
+    /// Se houver erro, uma exceção é lançada e nenhuma mudança é salva.
+    /// </summary>
+    Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
 
-  /// <summary>
-  /// Inicia uma transação explícita.
-  /// Útil quando você quer controle fino sobre múltiplas operações.
-  /// </summary>
-  Task BeginTransactionAsync(CancellationToken cancellationToken = default);
+    /// <summary>
+    /// Inicia uma transação explícita.
+    /// Útil quando você quer controle fino sobre múltiplas operações.
+    /// </summary>
+    Task BeginTransactionAsync(CancellationToken cancellationToken = default);
 
-  /// <summary>
-  /// Confirma a transação atual.
-  /// </summary>
-  Task CommitAsync(CancellationToken cancellationToken = default);
+    /// <summary>
+    /// Confirma a transação atual.
+    /// </summary>
+    Task CommitAsync(CancellationToken cancellationToken = default);
 
-  /// <summary>
-  /// Desfaz todas as mudanças da transação atual.
-  /// </summary>
-  Task RollbackAsync(CancellationToken cancellationToken = default);
+    /// <summary>
+    /// Desfaz todas as mudanças da transação atual.
+    /// </summary>
+    Task RollbackAsync(CancellationToken cancellationToken = default);
 }

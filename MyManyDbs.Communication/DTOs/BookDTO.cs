@@ -5,17 +5,17 @@ namespace MyManyDbs.Communication.DTOs;
 /// </summary>
 public class BookDTO
 {
-  public int Id { get; set; }
-  public string Title { get; set; } = string.Empty;
-  public string ISBN { get; set; } = string.Empty;
-  public string Description { get; set; } = string.Empty;
-  public int PublicationYear { get; set; }
-  public int Pages { get; set; }
+    public int Id { get; set; }
+    public string Title { get; set; } = string.Empty;
+    public string ISBN { get; set; } = string.Empty;
+    public string Description { get; set; } = string.Empty;
+    public int PublicationYear { get; set; }
+    public int Pages { get; set; }
 
-  /// <summary>
-  /// Lista de autores do livro (inclui a ordem)
-  /// </summary>
-  public ICollection<BookAuthorDTO> Authors { get; set; } = new List<BookAuthorDTO>();
+    /// <summary>
+    /// Lista de autores do livro (inclui a ordem)
+    /// </summary>
+    public ICollection<BookAuthorDTO> Authors { get; set; } = new List<BookAuthorDTO>();
 }
 
 /// <summary>
@@ -23,11 +23,11 @@ public class BookDTO
 /// </summary>
 public class CreateBookDTO
 {
-  public string Title { get; set; } = string.Empty;
-  public string ISBN { get; set; } = string.Empty;
-  public string Description { get; set; } = string.Empty;
-  public int PublicationYear { get; set; }
-  public int Pages { get; set; }
+    public string Title { get; set; } = string.Empty;
+    public string ISBN { get; set; } = string.Empty;
+    public string Description { get; set; } = string.Empty;
+    public int PublicationYear { get; set; }
+    public int Pages { get; set; }
 }
 
 /// <summary>
@@ -35,11 +35,11 @@ public class CreateBookDTO
 /// </summary>
 public class UpdateBookDTO
 {
-  public string? Title { get; set; }
-  public string? ISBN { get; set; }
-  public string? Description { get; set; }
-  public int? PublicationYear { get; set; }
-  public int? Pages { get; set; }
+    public string? Title { get; set; }
+    public string? ISBN { get; set; }
+    public string? Description { get; set; }
+    public int? PublicationYear { get; set; }
+    public int? Pages { get; set; }
 }
 
 /// <summary>
@@ -48,9 +48,9 @@ public class UpdateBookDTO
 /// </summary>
 public class BookAuthorDTO
 {
-  public int AuthorId { get; set; }
-  public string AuthorName { get; set; } = string.Empty;
-  public int AuthorOrder { get; set; }
+    public int AuthorId { get; set; }
+    public string AuthorName { get; set; } = string.Empty;
+    public int AuthorOrder { get; set; }
 }
 
 /// <summary>
@@ -58,6 +58,6 @@ public class BookAuthorDTO
 /// </summary>
 public class AddAuthorToBookDTO
 {
-  public int AuthorId { get; set; }
-  public int AuthorOrder { get; set; }
+    public int AuthorId { get; set; }
+    public int AuthorOrder { get; set; }
 }

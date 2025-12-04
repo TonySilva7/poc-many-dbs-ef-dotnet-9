@@ -15,41 +15,41 @@ namespace MyManyDbs.Domain.Entities;
 /// </summary>
 public class BookAuthor
 {
-  /// <summary>
-  /// Identificador único da associação
-  /// </summary>
-  public int Id { get; set; }
+    /// <summary>
+    /// Identificador único da associação
+    /// </summary>
+    public int Id { get; set; }
 
-  /// <summary>
-  /// Chave estrangeira para o livro
-  /// </summary>
-  public int BookId { get; set; }
+    /// <summary>
+    /// Chave estrangeira para o livro
+    /// </summary>
+    public int BookId { get; set; }
 
-  /// <summary>
-  /// Chave estrangeira para o autor
-  /// </summary>
-  public int AuthorId { get; set; }
+    /// <summary>
+    /// Chave estrangeira para o autor
+    /// </summary>
+    public int AuthorId { get; set; }
 
-  /// <summary>
-  /// Ordem de aparição do autor no livro (para citar qual é o primeiro, segundo autor, etc)
-  /// Este é um exemplo de dado adicional armazenado na tabela de junção.
-  /// </summary>
-  public int AuthorOrder { get; set; }
+    /// <summary>
+    /// Ordem de aparição do autor no livro (para citar qual é o primeiro, segundo autor, etc)
+    /// Este é um exemplo de dado adicional armazenado na tabela de junção.
+    /// </summary>
+    public int AuthorOrder { get; set; }
 
-  /// <summary>
-  /// Referência de navegação para o livro
-  /// Permite acessar as propriedades do livro a partir desta entidade
-  /// </summary>
-  public Book Book { get; set; } = null!;
+    /// <summary>
+    /// Referência de navegação para o livro
+    /// Permite acessar as propriedades do livro a partir desta entidade
+    /// </summary>
+    public Book Book { get; set; } = null!;
 
-  /// <summary>
-  /// Referência de navegação para o autor
-  /// Permite acessar as propriedades do autor a partir desta entidade
-  /// </summary>
-  public Author Author { get; set; } = null!;
+    /// <summary>
+    /// Referência de navegação para o autor
+    /// Permite acessar as propriedades do autor a partir desta entidade
+    /// </summary>
+    public Author Author { get; set; } = null!;
 
-  /// <summary>
-  /// Data de criação da associação
-  /// </summary>
-  public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+    /// <summary>
+    /// Data de criação da associação
+    /// </summary>
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 }

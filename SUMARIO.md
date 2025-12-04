@@ -92,15 +92,15 @@ MyManyDbs/
 │  Application (Services)                     │
 │  - Lógica de negócio                        │
 │  - Orquestra repositórios                   │
-│  - Converte DTOs ↔ Entidades               │
+│  - Converte DTOs ↔ Entidades                │
 │  - Validações de regras                     │
 └────────────┬────────────────────────────────┘
              │ usa
 ┌────────────▼────────────────────────────────┐
 │  Domain (Entities)                          │
 │  - Book, Author, Product, Store             │
-│  - BookAuthor (N:N mapeamento)             │
-│  - ProductStore (N:N mapeamento)           │
+│  - BookAuthor (N:N mapeamento)              │
+│  - ProductStore (N:N mapeamento)            │
 │  - AuditLog                                 │
 └────────────┬────────────────────────────────┘
              │ persistem em

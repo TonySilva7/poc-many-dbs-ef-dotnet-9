@@ -7,10 +7,10 @@ namespace MyManyDbs.Communication.DTOs;
 /// </summary>
 public class AuthorDTO
 {
-  public int Id { get; set; }
-  public string Name { get; set; } = string.Empty;
-  public DateTime BirthDate { get; set; }
-  public string Nationality { get; set; } = string.Empty;
+    public int Id { get; set; }
+    public string Name { get; set; } = string.Empty;
+    public DateTime BirthDate { get; set; }
+    public string Nationality { get; set; } = string.Empty;
 }
 
 /// <summary>
@@ -18,9 +18,9 @@ public class AuthorDTO
 /// </summary>
 public class CreateAuthorDTO
 {
-  public string Name { get; set; } = string.Empty;
-  public DateTime BirthDate { get; set; }
-  public string Nationality { get; set; } = string.Empty;
+    public string Name { get; set; } = string.Empty;
+    public DateTime BirthDate { get; set; }
+    public string Nationality { get; set; } = string.Empty;
 }
 
 /// <summary>
@@ -28,7 +28,7 @@ public class CreateAuthorDTO
 /// </summary>
 public class UpdateAuthorDTO
 {
-  public string? Name { get; set; }
-  public DateTime? BirthDate { get; set; }
-  public string? Nationality { get; set; }
+    public string? Name { get; set; }
+    public DateTime? BirthDate { get; set; }
+    public string? Nationality { get; set; }
 }

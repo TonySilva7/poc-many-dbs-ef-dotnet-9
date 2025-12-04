@@ -32,21 +32,24 @@ public class Program
         builder.Services.AddDbContext<LibraryContext>(options =>
             options.UseSqlServer(
                 builder.Configuration.GetConnectionString("LibraryConnection")
-                ?? "Data Source=library.db;")
+                    ?? "Data Source=library.db;"
+            )
         );
 
         // DbContext 2: Livraria (Produtos e Lojas)
         builder.Services.AddDbContext<BookstoreContext>(options =>
             options.UseSqlServer(
                 builder.Configuration.GetConnectionString("BookstoreConnection")
-                ?? "Data Source=bookstore.db;")
+                    ?? "Data Source=bookstore.db;"
+            )
         );
 
         // DbContext 3: Auditoria (Logs)
         builder.Services.AddDbContext<AuditContext>(options =>
             options.UseSqlServer(
                 builder.Configuration.GetConnectionString("AuditConnection")
-                ?? "Data Source=audit.db;")
+                    ?? "Data Source=audit.db;"
+            )
         );
 
         // ===== REGISTRAR UNIT OF WORK =====

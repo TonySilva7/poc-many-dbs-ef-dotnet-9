@@ -18,79 +18,91 @@ namespace MyManyDbs.Infra.Data.Contexts;
 /// </summary>
 public class AuditContext : DbContext
 {
-  /// <summary>
-  /// Construtor que recebe as opções de configuração do DbContext.
-  /// Este DbContext terá uma string de conexão diferente dos outros.
-  /// </summary>
-  public AuditContext(DbContextOptions<AuditContext> options) : base(options)
-  {
-  }
+    /// <summary>
+    /// Construtor que recebe as opções de configuração do DbContext.
+    /// Este DbContext terá uma string de conexão diferente dos outros.
+    /// </summary>
+    public AuditContext(DbContextOptions<AuditContext> options)
+        : base(options) { }
 
-  /// <summary>
-  /// DbSet<T> para logs de auditoria
-  /// </summary>
-  public DbSet<AuditLog> AuditLogs { get; set; }
+    /// <summary>
+    /// DbSet<T> para logs de auditoria
+    /// </summary>
+    public DbSet<AuditLog> AuditLogs { get; set; }
 
-  /// <summary>
-  /// Método chamado ao criar o modelo (schema) do banco de dados.
-  /// </summary>
-  protected override void OnModelCreating(ModelBuilder modelBuilder)
-  {
-    base.OnModelCreating(modelBuilder);
-
-    // ===== CONFIGURAÇÃO DA ENTIDADE AUDITLOG =====
-    modelBuilder.Entity<AuditLog>(entity =>
+    /// <summary>
+    /// Método chamado ao criar o modelo (schema) do banco de dados.
+    /// </summary>
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-      // Chave primária
-      entity.HasKey(al => al.Id);
+        base.OnModelCreating(modelBuilder);
 
-      // Propriedades obrigatórias
-      entity.Property(al => al.EntityName)
-              .IsRequired()
-              .HasMaxLength(100)
-              .HasComment("Nome da entidade alterada (ex: Book, Author)");
+        // ===== CONFIGURAÇÃO DA ENTIDADE AUDITLOG =====
+        modelBuilder.Entity<AuditLog>(entity =>
+        {
+            // Chave primária
+            entity.HasKey(al => al.Id);
 
-      entity.Property(al => al.EntityId)
-              .HasComment("ID da entidade específica que foi alterada");
+            // Propriedades obrigatórias
+            entity
+                .Property(al => al.EntityName)
+                .IsRequired()
+                .HasMaxLength(100)
+                .HasComment("Nome da entidade alterada (ex: Book, Author)");
 
-      entity.Property(al => al.OperationType)
-              .IsRequired()
-              .HasMaxLength(20) // "Create", "Update", "Delete"
-              .HasComment("Tipo de operação: Create, Update ou Delete");
+            entity
+                .Property(al => al.EntityId)
+                .HasComment("ID da entidade específica que foi alterada");
 
-      entity.Property(al => al.OldValues)
-              .HasColumnType("nvarchar(max)") // Permite textos longos (JSON)
-              .HasComment("Valores antigos em formato JSON (para Update/Delete)");
+            entity
+                .Property(al => al.OperationType)
+                .IsRequired()
+                .HasMaxLength(20) // "Create", "Update", "Delete"
+                .HasComment("Tipo de operação: Create, Update ou Delete");
 
-      entity.Property(al => al.NewValues)
-              .HasColumnType("nvarchar(max)") // Permite textos longos (JSON)
-              .HasComment("Valores novos em formato JSON (para Create/Update)");
+            entity
+                .Property(al => al.OldValues)
+                .HasColumnType("nvarchar(max)") // Permite textos longos (JSON)
+                .HasComment("Valores antigos em formato JSON (para Update/Delete)");
 
-      entity.Property(al => al.Database)
-              .IsRequired()
-              .HasMaxLength(50)
-              .HasComment("Banco de dados onde a operação ocorreu (Library, Bookstore, Audit)");
+            entity
+                .Property(al => al.NewValues)
+                .HasColumnType("nvarchar(max)") // Permite textos longos (JSON)
+                .HasComment("Valores novos em formato JSON (para Create/Update)");
 
-      entity.Property(al => al.Timestamp)
-              .HasDefaultValueSql("GETUTCDATE()")
-              .HasComment("Data e hora exata da operação");
+            entity
+                .Property(al => al.Database)
+                .IsRequired()
+                .HasMaxLength(50)
+                .HasComment("Banco de dados onde a operação ocorreu (Library, Bookstore, Audit)");
 
-      entity.Property(al => al.UserId)
-              .HasMaxLength(100)
-              .HasComment("ID do usuário que realizou a operação (opcional)");
+            entity
+                .Property(al => al.Timestamp)
+                .HasDefaultValueSql("GETUTCDATE()")
+                .HasComment("Data e hora exata da operação");
 
-      // Índices para buscas eficientes
-      // Buscar logs por entidade e tipo
-      entity.HasIndex(al => new { al.EntityName, al.OperationType });
+            entity
+                .Property(al => al.UserId)
+                .HasMaxLength(100)
+                .HasComment("ID do usuário que realizou a operação (opcional)");
 
-      // Buscar logs por data (importante para relatórios)
-      entity.HasIndex(al => al.Timestamp);
+            // Índices para buscas eficientes
+            // Buscar logs por entidade e tipo
+            entity.HasIndex(al => new { al.EntityName, al.OperationType });
 
-      // Buscar logs por banco de dados
-      entity.HasIndex(al => al.Database);
+            // Buscar logs por data (importante para relatórios)
+            entity.HasIndex(al => al.Timestamp);
 
-      // Índice composto para auditoria completa de uma entidade
-      entity.HasIndex(al => new { al.EntityName, al.EntityId, al.Timestamp });
-    });
-  }
+            // Buscar logs por banco de dados
+            entity.HasIndex(al => al.Database);
+
+            // Índice composto para auditoria completa de uma entidade
+            entity.HasIndex(al => new
+            {
+                al.EntityName,
+                al.EntityId,
+                al.Timestamp,
+            });
+        });
+    }
 }
