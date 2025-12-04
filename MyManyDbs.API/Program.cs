@@ -7,15 +7,15 @@ namespace MyManyDbs.API;
 
 /// <summary>
 /// CONFIGURAÇÃO DO PROJETO
-/// 
+///
 /// Este programa demonstra a integração de 3 bancos de dados diferentes
 /// com Entity Framework Core usando o padrão Unit of Work.
-/// 
+///
 /// BANCOS DE DADOS:
 /// 1. LibraryContext - Banco de Biblioteca (Livros e Autores)
 /// 2. BookstoreContext - Banco de Livraria (Produtos e Lojas)
 /// 3. AuditContext - Banco de Auditoria (Logs)
-/// 
+///
 /// Para fins educativos, todos usam SQLite com arquivos separados.
 /// Em produção, você poderia usar SQL Server, PostgreSQL, etc.
 /// </summary>

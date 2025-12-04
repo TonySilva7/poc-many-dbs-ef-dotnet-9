@@ -5,15 +5,15 @@ namespace MyManyDbs.Communication.DTOs;
 /// </summary>
 public class StoreDTO
 {
-    public int Id { get; set; }
-    public string Name { get; set; } = string.Empty;
-    public string Address { get; set; } = string.Empty;
-    public string City { get; set; } = string.Empty;
-    
-    /// <summary>
-    /// Lista de produtos vendidos nesta loja com info de estoque
-    /// </summary>
-    public ICollection<StoreProductDTO> Products { get; set; } = new List<StoreProductDTO>();
+  public int Id { get; set; }
+  public string Name { get; set; } = string.Empty;
+  public string Address { get; set; } = string.Empty;
+  public string City { get; set; } = string.Empty;
+
+  /// <summary>
+  /// Lista de produtos vendidos nesta loja com info de estoque
+  /// </summary>
+  public ICollection<StoreProductDTO> Products { get; set; } = new List<StoreProductDTO>();
 }
 
 /// <summary>
@@ -21,9 +21,9 @@ public class StoreDTO
 /// </summary>
 public class CreateStoreDTO
 {
-    public string Name { get; set; } = string.Empty;
-    public string Address { get; set; } = string.Empty;
-    public string City { get; set; } = string.Empty;
+  public string Name { get; set; } = string.Empty;
+  public string Address { get; set; } = string.Empty;
+  public string City { get; set; } = string.Empty;
 }
 
 /// <summary>
@@ -31,9 +31,9 @@ public class CreateStoreDTO
 /// </summary>
 public class UpdateStoreDTO
 {
-    public string? Name { get; set; }
-    public string? Address { get; set; }
-    public string? City { get; set; }
+  public string? Name { get; set; }
+  public string? Address { get; set; }
+  public string? City { get; set; }
 }
 
 /// <summary>
@@ -41,9 +41,9 @@ public class UpdateStoreDTO
 /// </summary>
 public class StoreProductDTO
 {
-    public int ProductId { get; set; }
-    public string ProductTitle { get; set; } = string.Empty;
-    public string ProductISBN { get; set; } = string.Empty;
-    public decimal Price { get; set; }
-    public int StockQuantity { get; set; }
+  public int ProductId { get; set; }
+  public string ProductTitle { get; set; } = string.Empty;
+  public string ProductISBN { get; set; } = string.Empty;
+  public decimal Price { get; set; }
+  public int StockQuantity { get; set; }
 }

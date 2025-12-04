@@ -5,15 +5,15 @@ namespace MyManyDbs.Communication.DTOs;
 /// </summary>
 public class ProductDTO
 {
-    public int Id { get; set; }
-    public string Title { get; set; } = string.Empty;
-    public string ISBN { get; set; } = string.Empty;
-    public decimal Price { get; set; }
-    
-    /// <summary>
-    /// Lista de lojas onde o produto é vendido com info de estoque
-    /// </summary>
-    public ICollection<ProductStoreDTO> Stores { get; set; } = new List<ProductStoreDTO>();
+  public int Id { get; set; }
+  public string Title { get; set; } = string.Empty;
+  public string ISBN { get; set; } = string.Empty;
+  public decimal Price { get; set; }
+
+  /// <summary>
+  /// Lista de lojas onde o produto é vendido com info de estoque
+  /// </summary>
+  public ICollection<ProductStoreDTO> Stores { get; set; } = new List<ProductStoreDTO>();
 }
 
 /// <summary>
@@ -21,9 +21,9 @@ public class ProductDTO
 /// </summary>
 public class CreateProductDTO
 {
-    public string Title { get; set; } = string.Empty;
-    public string ISBN { get; set; } = string.Empty;
-    public decimal Price { get; set; }
+  public string Title { get; set; } = string.Empty;
+  public string ISBN { get; set; } = string.Empty;
+  public decimal Price { get; set; }
 }
 
 /// <summary>
@@ -31,9 +31,9 @@ public class CreateProductDTO
 /// </summary>
 public class UpdateProductDTO
 {
-    public string? Title { get; set; }
-    public string? ISBN { get; set; }
-    public decimal? Price { get; set; }
+  public string? Title { get; set; }
+  public string? ISBN { get; set; }
+  public decimal? Price { get; set; }
 }
 
 /// <summary>
@@ -42,11 +42,11 @@ public class UpdateProductDTO
 /// </summary>
 public class ProductStoreDTO
 {
-    public int StoreId { get; set; }
-    public string StoreName { get; set; } = string.Empty;
-    public string StoreCity { get; set; } = string.Empty;
-    public int StockQuantity { get; set; }
-    public DateTime AddedToStoreAt { get; set; }
+  public int StoreId { get; set; }
+  public string StoreName { get; set; } = string.Empty;
+  public string StoreCity { get; set; } = string.Empty;
+  public int StockQuantity { get; set; }
+  public DateTime AddedToStoreAt { get; set; }
 }
 
 /// <summary>
@@ -54,6 +54,6 @@ public class ProductStoreDTO
 /// </summary>
 public class AddProductToStoreDTO
 {
-    public int StoreId { get; set; }
-    public int StockQuantity { get; set; }
+  public int StoreId { get; set; }
+  public int StockQuantity { get; set; }
 }
