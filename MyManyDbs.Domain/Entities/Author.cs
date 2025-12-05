@@ -30,7 +30,7 @@ public class Author
     /// Coleção de relacionamentos N:N com livros.
     /// Esta propriedade representa todos os livros que este autor escreveu.
     /// </summary>
-    public ICollection<BookAuthor> BookAuthors { get; set; } = new List<BookAuthor>();
+    public ICollection<BookAuthor> BookAuthors { get; set; } = [];
 
     /// <summary>
     /// Data de criação do registro

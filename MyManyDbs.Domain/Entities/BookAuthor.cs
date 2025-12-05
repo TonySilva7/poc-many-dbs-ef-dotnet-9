@@ -31,12 +31,6 @@ public class BookAuthor
     public int AuthorId { get; set; }
 
     /// <summary>
-    /// Ordem de aparição do autor no livro (para citar qual é o primeiro, segundo autor, etc)
-    /// Este é um exemplo de dado adicional armazenado na tabela de junção.
-    /// </summary>
-    public int AuthorOrder { get; set; }
-
-    /// <summary>
     /// Referência de navegação para o livro
     /// Permite acessar as propriedades do livro a partir desta entidade
     /// </summary>
@@ -47,6 +41,13 @@ public class BookAuthor
     /// Permite acessar as propriedades do autor a partir desta entidade
     /// </summary>
     public Author Author { get; set; } = null!;
+
+    /// <summary>
+    /// Ordem de aparição do autor no livro (para citar qual é o primeiro, segundo autor, etc)
+    /// Este é um exemplo de dado adicional armazenado na tabela de junção.
+    /// </summary>
+    public int AuthorOrder { get; set; }
+
 
     /// <summary>
     /// Data de criação da associação
