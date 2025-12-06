@@ -203,15 +203,32 @@ public class UnitOfWork : IUnitOfWork
 
     /// <summary>
     /// Confirma todas as transações ativas.
+    ///
+    /// IMPORTANTE: Este método NÃO chama SaveChangesAsync().
+    /// Você deve chamar SaveChangesAsync() ANTES de chamar CommitAsync().
+    ///
+    /// FLUXO CORRETO:
+    /// 1. await BeginTransactionAsync()
+    /// 2. Faça suas operações (Add, Update, Remove)
+    /// 3. await SaveChangesAsync() - Envia comandos SQL (mas não confirma)
+    /// 4. await CommitAsync() - Confirma a transação no banco
+    ///
+    /// Exemplo:
+    /// await _unitOfWork.BeginTransactionAsync();
+    /// try {
+    ///     _unitOfWork.Books.Add(book);
+    ///     await _unitOfWork.SaveChangesAsync();  // Salva mas não commita
+    ///     await _unitOfWork.CommitAsync();       // Confirma a transação
+    /// }
+    /// catch {
+    ///     await _unitOfWork.RollbackAsync();     // Desfaz tudo
+    /// }
     /// </summary>
     public async Task CommitAsync(CancellationToken cancellationToken = default)
     {
         try
         {
-            // Primeiro salva as mudanças
-            await SaveChangesAsync(cancellationToken);
-
-            // Depois confirma as transações
+            // Confirma as transações (NÃO salva de novo)
             if (_libraryTransaction != null)
                 await _libraryTransaction.CommitAsync(cancellationToken);
             if (_bookstoreTransaction != null)
