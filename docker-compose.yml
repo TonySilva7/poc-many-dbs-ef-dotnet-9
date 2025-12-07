@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  # Spring Cloud Config Server (compatível com Steeltoe)
+  config-server:
+    image: hyness/spring-cloud-config-server:latest
+    container_name: mymanydb_config_server
+    ports:
+      - "8888:8888"  # Expõe para localhost (aplicação .NET acessa via localhost:8888)
+    environment:
+      - SPRING_PROFILES_ACTIVE=native
+      - SPRING_CLOUD_CONFIG_SERVER_NATIVE_SEARCH_LOCATIONS=file:///config
+    volumes:
+      - ./config-repo:/config
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8888/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped

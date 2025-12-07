@@ -1,0 +1,16 @@
+# Configuração específica para PRODUÇÃO
+# Sobrescreve valores do mymanydb-api.yml quando profile=production
+
+ConnectionStrings:
+  LibraryConnection: "Server=production-sql.azure.com,1433;Database=LibraryDb;User Id=prod_user;Password=${SQL_PASSWORD};Encrypt=true;"
+  BookstoreConnection: "Server=production-sql.azure.com,1433;Database=BookstoreDb;User Id=prod_user;Password=${SQL_PASSWORD};Encrypt=true;"
+  AuditConnection: "Server=production-sql.azure.com,1433;Database=AuditDb;User Id=prod_user;Password=${SQL_PASSWORD};Encrypt=true;"
+
+Logging:
+  LogLevel:
+    Default: Warning
+    Microsoft.EntityFrameworkCore: Error
+
+AppSettings:
+  Environment: Production
+  EnableSwagger: false

@@ -1,0 +1,16 @@
+# Configuração específica para ambiente de DESENVOLVIMENTO
+# Sobrescreve valores do mymanydb-api.yml quando profile=development
+
+ConnectionStrings:
+  LibraryConnection: "Server=127.0.0.1,1433;Database=LibraryDb_Dev;User Id=sa;Password=Tony123!;TrustServerCertificate=true;"
+  BookstoreConnection: "Server=127.0.0.1,1433;Database=BookstoreDb_Dev;User Id=sa;Password=Tony123!;TrustServerCertificate=true;"
+  AuditConnection: "Server=127.0.0.1,1433;Database=AuditDb_Dev;User Id=sa;Password=Tony123!;TrustServerCertificate=true;"
+
+Logging:
+  LogLevel:
+    Default: Debug
+    Microsoft.EntityFrameworkCore: Debug
+
+AppSettings:
+  Environment: Development
+  EnableSwagger: true

@@ -1,0 +1,26 @@
+# MyManyDbs Application Configuration
+# Este arquivo é lido pelo Spring Cloud Config Server
+# e consumido pela aplicação .NET via Steeltoe
+
+spring:
+  application:
+    name: mymanydb-api
+
+# Connection Strings para os 3 bancos
+ConnectionStrings:
+  LibraryConnection: "Server=sqlserver,1433;Database=LibraryDb;User Id=sa;Password=Tony123!;TrustServerCertificate=true;"
+  BookstoreConnection: "Server=sqlserver,1433;Database=BookstoreDb;User Id=sa;Password=Tony123!;TrustServerCertificate=true;"
+  AuditConnection: "Server=sqlserver,1433;Database=AuditDb;User Id=sa;Password=Tony123!;TrustServerCertificate=true;"
+
+# Configurações de Logging
+Logging:
+  LogLevel:
+    Default: Information
+    Microsoft.EntityFrameworkCore: Information
+    Microsoft.AspNetCore: Warning
+
+# Configurações customizadas
+AppSettings:
+  Environment: Local
+  EnableSwagger: true
+  ApiVersion: "1.0"
