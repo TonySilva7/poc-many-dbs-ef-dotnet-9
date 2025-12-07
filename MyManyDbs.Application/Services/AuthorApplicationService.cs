@@ -27,7 +27,7 @@ public class AuthorApplicationService
         if (string.IsNullOrWhiteSpace(createAuthorDTO.Name))
             throw new ArgumentException(
                 "Nome do autor é obrigatório",
-                nameof(createAuthorDTO.Name)
+            nameof(createAuthorDTO.Name)
             );
 
         var author = new Author

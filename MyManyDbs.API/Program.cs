@@ -69,14 +69,23 @@ public class Program
 
         // ===== CONFIGURAR API =====
         builder.Services.AddControllers();
-        builder.Services.AddOpenApi();
+
+        // Configurar Swagger/OpenAPI
+        builder.Services.AddEndpointsApiExplorer();
+        builder.Services.AddSwaggerGen();
 
         var app = builder.Build();
 
         // Configure the HTTP request pipeline.
-        if (app.Environment.IsDevelopment())
+        // Habilita Swagger em Development e Local
+        if (app.Environment.IsDevelopment() || app.Environment.IsEnvironment("Local"))
         {
-            app.MapOpenApi();
+            app.UseSwagger();
+            app.UseSwaggerUI(c =>
+            {
+                c.SwaggerEndpoint("/swagger/v1/swagger.json", "MyManyDbs API v1");
+                c.RoutePrefix = string.Empty; // Swagger na raiz (http://localhost:5050/)
+            });
         }
 
         app.UseHttpsRedirection();
