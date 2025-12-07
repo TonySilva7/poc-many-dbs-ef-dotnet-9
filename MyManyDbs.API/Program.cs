@@ -2,6 +2,8 @@ using Microsoft.EntityFrameworkCore;
 using MyManyDbs.Application.Services;
 using MyManyDbs.Infra.Data.Contexts;
 using MyManyDbs.Infra.Data.UnitOfWork;
+using Scalar.AspNetCore;
+using Steeltoe.Extensions.Configuration.ConfigServer;
 
 namespace MyManyDbs.API;
 
@@ -24,6 +26,10 @@ public class Program
     public static void Main(string[] args)
     {
         var builder = WebApplication.CreateBuilder(args);
+
+        // ===== INTEGRAÇÃO COM STEELTOE CONFIG SERVER =====
+        // Adiciona o Config Server para gerenciamento centralizado de configurações
+        builder.Configuration.AddConfigServer();
 
         // ===== CONFIGURAÇÃO DO ENTITY FRAMEWORK CORE =====
         // Registra os 3 DbContexts com suas respectivas strings de conexão
@@ -70,21 +76,32 @@ public class Program
         // ===== CONFIGURAR API =====
         builder.Services.AddControllers();
 
-        // Configurar Swagger/OpenAPI
-        builder.Services.AddEndpointsApiExplorer();
-        builder.Services.AddSwaggerGen();
+        // Configurar OpenAPI para Scalar
+        builder.Services.AddOpenApi();
 
         var app = builder.Build();
 
+        // 🔍 DEBUG: Verificar connection strings (remover depois)
+        var libraryConn = builder.Configuration.GetConnectionString("LibraryConnection");
+        var bookstoreConn = builder.Configuration.GetConnectionString("BookstoreConnection");
+        var auditConn = builder.Configuration.GetConnectionString("AuditConnection");
+
+        Console.WriteLine($"🔍 LibraryConnection: {libraryConn}");
+        Console.WriteLine($"🔍 BookstoreConnection: {bookstoreConn}");
+        Console.WriteLine($"🔍 AuditConnection: {auditConn}");
+        // ⬆️ COLOQUE BREAKPOINT AQUI (linha após os Console.WriteLine)
+
         // Configure the HTTP request pipeline.
-        // Habilita Swagger em Development e Local
+        // Habilita Scalar em Development e Local
         if (app.Environment.IsDevelopment() || app.Environment.IsEnvironment("Local"))
         {
-            app.UseSwagger();
-            app.UseSwaggerUI(c =>
+            app.MapOpenApi();
+            app.MapScalarApiReference(options =>
             {
-                c.SwaggerEndpoint("/swagger/v1/swagger.json", "MyManyDbs API v1");
-                c.RoutePrefix = string.Empty; // Swagger na raiz (http://localhost:5050/)
+                options
+                    .WithTitle("MyManyDbs API")
+                    .WithTheme(ScalarTheme.Default)
+                    .WithDefaultHttpClient(ScalarTarget.CSharp, ScalarClient.HttpClient);
             });
         }
 

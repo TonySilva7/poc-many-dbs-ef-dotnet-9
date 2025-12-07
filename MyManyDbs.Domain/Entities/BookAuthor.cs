@@ -48,7 +48,6 @@ public class BookAuthor
     /// </summary>
     public int AuthorOrder { get; set; }
 
-
     /// <summary>
     /// Data de criação da associação
     /// </summary>
