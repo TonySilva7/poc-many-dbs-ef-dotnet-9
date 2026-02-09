@@ -22,10 +22,10 @@ public class AuthorsController : ControllerBase
     /// Cria um novo autor
     /// </summary>
     [HttpPost]
-    [ProducesResponseType(typeof(AuthorDTO), StatusCodes.Status201Created)]
+    [ProducesResponseType(typeof(AuthorDto), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
-    public async Task<ActionResult<AuthorDTO>> CreateAuthor(
-        CreateAuthorDTO createAuthorDTO,
+    public async Task<ActionResult<AuthorDto>> CreateAuthor(
+        CreateAuthorDto createAuthorDTO,
         CancellationToken cancellationToken = default
     )
     {
@@ -44,9 +44,9 @@ public class AuthorsController : ControllerBase
     /// Obtém um autor pelo ID
     /// </summary>
     [HttpGet("{id}")]
-    [ProducesResponseType(typeof(AuthorDTO), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(AuthorDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<ActionResult<AuthorDTO>> GetAuthorById(
+    public async Task<ActionResult<AuthorDto>> GetAuthorById(
         int id,
         CancellationToken cancellationToken = default
     )
@@ -63,8 +63,8 @@ public class AuthorsController : ControllerBase
     /// Lista todos os autores
     /// </summary>
     [HttpGet]
-    [ProducesResponseType(typeof(List<AuthorDTO>), StatusCodes.Status200OK)]
-    public ActionResult<List<AuthorDTO>> GetAllAuthors()
+    [ProducesResponseType(typeof(List<AuthorDto>), StatusCodes.Status200OK)]
+    public ActionResult<List<AuthorDto>> GetAllAuthors()
     {
         var authors = _authorService.GetAllAuthors();
         return Ok(authors);
@@ -74,11 +74,11 @@ public class AuthorsController : ControllerBase
     /// Atualiza um autor
     /// </summary>
     [HttpPut("{id}")]
-    [ProducesResponseType(typeof(AuthorDTO), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(AuthorDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<ActionResult<AuthorDTO>> UpdateAuthor(
+    public async Task<ActionResult<AuthorDto>> UpdateAuthor(
         int id,
-        UpdateAuthorDTO updateAuthorDTO,
+        UpdateAuthorDto updateAuthorDTO,
         CancellationToken cancellationToken = default
     )
     {

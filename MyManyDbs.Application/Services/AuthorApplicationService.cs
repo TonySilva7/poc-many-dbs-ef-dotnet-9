@@ -19,8 +19,8 @@ public class AuthorApplicationService
     /// <summary>
     /// Cria um novo autor
     /// </summary>
-    public async Task<AuthorDTO> CreateAuthorAsync(
-        CreateAuthorDTO createAuthorDTO,
+    public async Task<AuthorDto> CreateAuthorAsync(
+        CreateAuthorDto createAuthorDTO,
         CancellationToken cancellationToken = default
     )
     {
@@ -47,7 +47,7 @@ public class AuthorApplicationService
     /// <summary>
     /// Obtém um autor pelo ID
     /// </summary>
-    public async Task<AuthorDTO?> GetAuthorByIdAsync(
+    public async Task<AuthorDto?> GetAuthorByIdAsync(
         int id,
         CancellationToken cancellationToken = default
     )
@@ -59,7 +59,7 @@ public class AuthorApplicationService
     /// <summary>
     /// Obtém todos os autores
     /// </summary>
-    public List<AuthorDTO> GetAllAuthors()
+    public List<AuthorDto> GetAllAuthors()
     {
         return _unitOfWork.Authors.GetAll().Select(MapToDTO).ToList();
     }
@@ -67,9 +67,9 @@ public class AuthorApplicationService
     /// <summary>
     /// Atualiza um autor
     /// </summary>
-    public async Task<AuthorDTO> UpdateAuthorAsync(
+    public async Task<AuthorDto> UpdateAuthorAsync(
         int id,
-        UpdateAuthorDTO updateAuthorDTO,
+        UpdateAuthorDto updateAuthorDTO,
         CancellationToken cancellationToken = default
     )
     {
@@ -119,14 +119,11 @@ public class AuthorApplicationService
     /// <summary>
     /// Mapeia entidade Author para AuthorDTO
     /// </summary>
-    private static AuthorDTO MapToDTO(Author author)
+    private static AuthorDto MapToDTO(Author author)
     {
-        return new AuthorDTO
+        return new AuthorDto
         {
-            Id = author.Id,
-            Name = author.Name,
-            BirthDate = author.BirthDate,
-            Nationality = author.Nationality,
+            Id = author.Id, Name = author.Name, BirthDate = author.BirthDate, Nationality = author.Nationality,
         };
     }
 }

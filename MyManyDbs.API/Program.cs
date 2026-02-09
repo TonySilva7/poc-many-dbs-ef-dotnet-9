@@ -38,7 +38,7 @@ public class Program
         builder.Services.AddDbContext<LibraryContext>(options =>
             options.UseSqlServer(
                 builder.Configuration.GetConnectionString("LibraryConnection")
-                    ?? "Data Source=library.db;"
+                ?? "Data Source=library.db;"
             )
         );
 
@@ -46,7 +46,7 @@ public class Program
         builder.Services.AddDbContext<BookstoreContext>(options =>
             options.UseSqlServer(
                 builder.Configuration.GetConnectionString("BookstoreConnection")
-                    ?? "Data Source=bookstore.db;"
+                ?? "Data Source=bookstore.db;"
             )
         );
 
@@ -54,7 +54,7 @@ public class Program
         builder.Services.AddDbContext<AuditContext>(options =>
             options.UseSqlServer(
                 builder.Configuration.GetConnectionString("AuditConnection")
-                    ?? "Data Source=audit.db;"
+                ?? "Data Source=audit.db;"
             )
         );
 

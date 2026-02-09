@@ -5,7 +5,7 @@ namespace MyManyDbs.Communication.DTOs;
 /// DTOs servem para transferir dados entre camadas sem expor a entidade de domínio.
 /// Isso desacopla a API da estrutura interna do domínio.
 /// </summary>
-public class AuthorDTO
+public class AuthorDto
 {
     public int Id { get; set; }
     public string Name { get; set; } = string.Empty;
@@ -16,7 +16,7 @@ public class AuthorDTO
 /// <summary>
 /// DTO para criar um novo Autor
 /// </summary>
-public class CreateAuthorDTO
+public class CreateAuthorDto
 {
     public string Name { get; set; } = string.Empty;
     public DateTime BirthDate { get; set; }
@@ -26,7 +26,7 @@ public class CreateAuthorDTO
 /// <summary>
 /// DTO para atualizar um Autor
 /// </summary>
-public class UpdateAuthorDTO
+public class UpdateAuthorDto
 {
     public string? Name { get; set; }
     public DateTime? BirthDate { get; set; }
